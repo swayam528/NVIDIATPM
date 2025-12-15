@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Arora-Peram | NVIDIA Enterprise PM Interns 2026</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0a0a 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+        color: #e0e0e0;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #76b900 0%, #84bd00 100%);
+        border-radius: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 60px rgba(118, 185, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: pulse 4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+      }
+
+      h1 {
+        font-size: 3.5em;
+        color: #0a0a0a;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .tagline {
+        font-size: 1.4em;
+        color: #1a1a1a;
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .member-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(118, 185, 0, 0.3);
+        border-radius: 20px;
+        padding: 40px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .member-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(118, 185, 0, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .member-card:hover::before {
+        left: 100%;
+      }
+
+      .member-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(118, 185, 0, 0.4);
+        border-color: #76b900;
+      }
+
+      .member-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .member-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #76b900, #a4d400);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2em;
+        font-weight: bold;
+        color: #0a0a0a;
+        margin-right: 20px;
+      }
+
+      .member-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 15px;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 3px solid #76b900;
+        box-shadow: 0 10px 30px rgba(118, 185, 0, 0.3);
+      }
+
+      .member-info h2 {
+        font-size: 2em;
+        color: #76b900;
+        margin-bottom: 5px;
+      }
+
+      .member-info p {
+        color: #b0b0b0;
+        font-size: 1.1em;
+      }
+
+      .skills-container {
+        margin: 25px 0;
+      }
+
+      .skills-container h3 {
+        color: #76b900;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill-tag {
+        background: rgba(118, 185, 0, 0.2);
+        border: 1px solid #76b900;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        color: #a4d400;
+        transition: all 0.3s ease;
+      }
+
+      .skill-tag:hover {
+        background: rgba(118, 185, 0, 0.4);
+        transform: scale(1.05);
+      }
+
+      .achievement {
+        background: rgba(118, 185, 0, 0.1);
+        border-left: 4px solid #76b900;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .achievement:hover {
+        background: rgba(118, 185, 0, 0.2);
+        transform: translateX(10px);
+      }
+
+      .achievement strong {
+        color: #76b900;
+      }
+
+      .collective-section {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(118, 185, 0, 0.5);
+        border-radius: 20px;
+        padding: 50px;
+        margin-top: 50px;
+      }
+
+      .collective-section h2 {
+        text-align: center;
+        font-size: 2.5em;
+        color: #76b900;
+        margin-bottom: 40px;
+      }
+
+      .criteria-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .criteria-card {
+        background: rgba(118, 185, 0, 0.1);
+        border: 1px solid #76b900;
+        border-radius: 15px;
+        padding: 25px;
+        transition: all 0.3s ease;
+      }
+
+      .criteria-card:hover {
+        background: rgba(118, 185, 0, 0.2);
+        transform: scale(1.05);
+      }
+
+      .criteria-card h3 {
+        color: #76b900;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .criteria-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .criteria-card li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .criteria-card li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #76b900;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+
+      .cta-section {
+        text-align: center;
+        margin-top: 60px;
+        padding: 40px;
+        background: linear-gradient(
+          135deg,
+          rgba(118, 185, 0, 0.2),
+          rgba(164, 212, 0, 0.2)
+        );
+        border-radius: 20px;
+      }
+
+      .cta-section h2 {
+        font-size: 2.5em;
+        color: #76b900;
+        margin-bottom: 20px;
+      }
+
+      .cta-section p {
+        font-size: 1.2em;
+        margin-bottom: 30px;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .contact-btn {
+        background: #76b900;
+        color: #0a0a0a;
+        padding: 15px 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      .contact-btn:hover {
+        background: #a4d400;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(118, 185, 0, 0.5);
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2em;
+        }
+        .tagline {
+          font-size: 1em;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+        .criteria-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .floating-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #76b900;
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: float 15s infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        25% {
+          transform: translateY(-100px) translateX(50px);
+        }
+        50% {
+          transform: translateY(-200px) translateX(-50px);
+        }
+        75% {
+          transform: translateY(-100px) translateX(100px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-particles" id="particles"></div>
+
+    <div class="container">
+      <header>
+        <h1>Team Arora-Peram</h1>
+        <p class="tagline">
+          Building the Future of AI-Powered Enterprise Solutions
+        </p>
+      </header>
+
+      <div class="team-grid">
+        <div class="member-card">
+          <div class="member-header">
+            <img
+              src="SwayamArora.jpg"
+              alt="Swayam Arora"
+              class="member-photo"
+            />
+            <div class="member-info">
+              <h2>Swayam Arora</h2>
+              <p>UT Dallas | BS CS (3.9 GPA)</p>
+            </div>
+          </div>
+
+          <div class="skills-container">
+            <h3>AI/Cloud Architecture Specialist</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git CLI</span>
+              <span class="skill-tag">AWS Lambda</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">AWS DynamoDB</span>
+              <span class="skill-tag">Claude Code</span>
+              <span class="skill-tag">Cursor IDE</span>
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">RAG Systems</span>
+              <span class="skill-tag">C#/.NET</span>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <strong>SAGE AI Platform:</strong> Architected serverless AWS
+            pipeline (Lambda, DynamoDB, S3) serving 500+ users with RAG-powered
+            university advising, optimizing parsing time by 40%. Used Claude
+            Code for rapid prototyping and Git workflow for team collaboration.
+          </div>
+
+          <div class="achievement">
+            <strong>AdFusion LLM Research:</strong> Fine-tuned T5 and LaVi
+            bridge models with 5K images, achieving 6.4% improvement for
+            advertising text/image generation using LoRA adapters. Conducted
+            market analysis of Gen AI image generation tooling.
+          </div>
+
+          <div class="achievement">
+            <strong>Enterprise API Development:</strong> Built 15+ REST APIs
+            with C#/.NET and Docker at Jack Henry & Associates, implementing
+            xUnit/nUnit testing for regulatory compliance. Proficient in Git
+            command-line workflows for enterprise teams.
+          </div>
+
+          <div class="achievement">
+            <strong>FitTrack MERN Stack:</strong> Integrated Gemini API for
+            AI-powered fitness assistant with JWT authentication and MongoDB
+            operations. Demonstrated how Gen AI transforms user workflows in
+            fitness/wellness.
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-header">
+            <img src="SaiPeram.jpg" alt="Sai Peram" class="member-photo" />
+            <div class="member-info">
+              <h2>Sai Peram</h2>
+              <p>UT Austin | BS ECE (4.0 GPA)</p>
+            </div>
+          </div>
+
+          <div class="skills-container">
+            <h3>AI/Robotics Product Engineer</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git CLI</span>
+              <span class="skill-tag">AWS Bedrock</span>
+              <span class="skill-tag">AWS EC2</span>
+              <span class="skill-tag">Claude Code</span>
+              <span class="skill-tag">Cursor IDE</span>
+              <span class="skill-tag">ROS2</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">CUDA</span>
+              <span class="skill-tag">PyTorch</span>
+            </div>
+          </div>
+
+          <div class="achievement">
+            <strong>Gen AI Agent Deployment:</strong> Deployed Claude 3.5 Sonnet
+            with AWS Bedrock RAG pipelines at Resolve Tech Solutions, processing
+            20K+ IT operations weekly. Collaborated on competitive analysis of
+            AI infrastructure tooling and documented customer feedback.
+          </div>
+
+          <div class="achievement">
+            <strong>Autonomous Vehicle Engineering:</strong> Integrated YOLOv8
+            computer vision with CUDA-optimized GPU programming achieving 85%+
+            accuracy for real-time brake light detection. Demonstrated practical
+            Gen AI application to autonomous systems.
+          </div>
+
+          <div class="achievement">
+            <strong>Surgical Robotics Research:</strong> Developed
+            fault-tolerant Franka Emika robot control software with Python/C++
+            in ROS2 for real-time surgical decision-making. Managed Git-based
+            codebase across research team.
+          </div>
+
+          <div class="achievement">
+            <strong>MedVisor Champion:</strong> Won 1st place for medical
+            imaging AI tool using ResNet-50 and U-Net for MRI semantic
+            segmentation. Built portfolio project leveraging Gen AI to solve
+            real-world healthcare challenges.
+          </div>
+        </div>
+      </div>
+
+      <div class="collective-section">
+        <h2>Why We're Perfect for NVIDIA's Enterprise Product Group</h2>
+
+        <div class="criteria-grid">
+          <div class="criteria-card">
+            <h3>🎓 Degree & Background</h3>
+            <ul>
+              <li>Both pursuing CS/ECE degrees</li>
+              <li>
+                Demonstrated strong academic performance at top institutions
+              </li>
+              <li>
+                Relevant coursework: ML, Distributed Systems, Software
+                Engineering
+              </li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>🔧 Git & CLI Mastery</h3>
+            <ul>
+              <li>Expert Git CLI users with command-line proficiency</li>
+              <li>
+                Enterprise version control experience (Jack Henry & Associates)
+              </li>
+              <li>
+                Collaborative workflows across research teams and internships
+              </li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>☁️ Cloud Infrastructure Expertise</h3>
+            <ul>
+              <li>
+                AWS: Lambda, S3, DynamoDB, EC2, Bedrock (production deployment)
+              </li>
+              <li>GCP experience with distributed systems</li>
+              <li>Serverless architecture design and scaling</li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>🤖 AI-Assisted Code Tooling</h3>
+            <ul>
+              <li>Proficient in Claude Code for rapid prototyping</li>
+              <li>Daily Cursor IDE user for development workflows</li>
+              <li>Built multiple projects leveraging AI code generation</li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>🌟 Gen AI Portfolio Projects</h3>
+            <ul>
+              <li>SAGE: RAG-powered AI advising platform serving 500+ users</li>
+              <li>AdFusion: LLM fine-tuning for content generation</li>
+              <li>MedVisor: Award-winning medical imaging AI tool</li>
+              <li>FitTrack: Gen AI integration for fitness workflows</li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>📊 Product Management DNA</h3>
+            <ul>
+              <li>
+                Market analysis: Competitive Gen AI infrastructure landscape
+              </li>
+              <li>Customer feedback integration across deployed products</li>
+              <li>
+                Cross-functional collaboration with engineering & design teams
+              </li>
+              <li>Product roadmap thinking from ideation to deployment</li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>🔗 Open Source & Community</h3>
+            <ul>
+              <li>Contributed to ROS2 robotics ecosystem</li>
+              <li>Active in AI/ML community projects</li>
+              <li>Default to action: Code first, ask questions later</li>
+            </ul>
+          </div>
+
+          <div class="criteria-card">
+            <h3>💡 Gen AI Integration Thinking</h3>
+            <ul>
+              <li>
+                Demonstrated how AI transforms workflows (advising, fitness,
+                healthcare)
+              </li>
+              <li>Critical thinking on AI's impact across industries</li>
+              <li>Real-world problem solving with Gen AI technologies</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(118, 185, 0, 0.15);
+            border-radius: 15px;
+          "
+        >
+          <h3 style="color: #76b900; font-size: 1.8em; margin-bottom: 20px">
+            Perfect Fit for NVIDIA Enterprise Products
+          </h3>
+          <p style="font-size: 1.1em; line-height: 1.8; color: #e0e0e0">
+            We are exactly what NVIDIA's Enterprise Product Group needs.
+            <strong>Swayam's full-stack AI systems expertise</strong> (SAGE
+            platform serving 500+ users, serverless AWS infrastructure, API
+            development) combined with
+            <strong>Sai's product engineering background</strong> (robotics
+            systems, real-time AI deployment, market-aware Gen AI integration)
+            positions us to drive enterprise adoption of NVIDIA technologies.
+            We've shipped production AI products, integrated Gen AI across
+            industries (advising, healthcare, fitness), and demonstrated how to
+            move from ideation to deployment at velocity. We default to
+            action—using Claude Code and Cursor daily—conducting our own market
+            research, and critically thinking about how Gen AI transforms
+            enterprise workflows. This is exactly what DGX and DGX SuperPOD
+            customers need to understand the art of the possible.
+          </p>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <h2>Let's Build the Future Together</h2>
+        <p>
+          Ready to bring our AI expertise and product mindset to NVIDIA's
+          Enterprise Product Group
+        </p>
+        <div class="contact-links">
+          <a href="mailto:swayamarora2005@gmail.com" class="contact-btn"
+            >Email Swayam</a
+          >
+          <a href="mailto:sai11.peram@gmail.com" class="contact-btn"
+            >Email Sai</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Create floating particles
+      const particlesContainer = document.getElementById("particles");
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.top = Math.random() * 100 + "%";
+        particle.style.animationDelay = Math.random() * 15 + "s";
+        particle.style.animationDuration = 10 + Math.random() * 10 + "s";
+        particlesContainer.appendChild(particle);
+      }
+
+      // Smooth scroll for any future anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Add intersection observer for fade-in animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe all cards
+      document
+        .querySelectorAll(".member-card, .criteria-card")
+        .forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(30px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+    </script>
+  </body>
+</html>
